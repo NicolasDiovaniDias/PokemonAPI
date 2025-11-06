@@ -11,7 +11,10 @@ public class TipoPokemon {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToMany(mappedBy = "tipo")
+    @Enumerated(EnumType.STRING)
+    private String nome;
+
+    @ManyToMany
     private Set<Pokemon> pokemons;
     enum NomeTipo{
         FANTASMA,

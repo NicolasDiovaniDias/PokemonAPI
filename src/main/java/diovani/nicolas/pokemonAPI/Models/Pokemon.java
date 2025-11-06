@@ -13,12 +13,13 @@
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         @Column(name = "id")
-        private Long Id;
+        private Long id ;
 
         @Column(name = "nome")
         private String nome;
 
         @Column(name = "tipo")
+        @JoinColumn(name = "pk_tipo")
         @ManyToMany
         private Set<TipoPokemon> tipo;
 
